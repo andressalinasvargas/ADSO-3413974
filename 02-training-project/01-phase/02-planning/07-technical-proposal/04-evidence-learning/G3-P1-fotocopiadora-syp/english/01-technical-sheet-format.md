@@ -1,52 +1,61 @@
-> **Spanish version (official rubric root):** [../01-formato-ficha-tecnica.md](../01-formato-ficha-tecnica.md)
+# A1 · Standardized Technical Sheet Format — Fotocopiadora SyP
 
-# A1 · Standardized Software Technical Sheet Format — Fotocopiadora SyP
-
-> **Purpose:** Establish a vendor-neutral, standardized template to technically specify modules, artifacts, and infrastructure for **Fotocopiadora SyP** (multifunction equipment/supply e-commerce and technical service management with monthly counter reporting), aligned with **ISO/IEC/IEEE 29148:2018** and **ISO/IEC 25010:2023**.
+> **Versión en español:** [../01-formato-ficha-tecnica.md](../01-formato-ficha-tecnica.md)  
+> **Purpose:** Establish a standardized, vendor-neutral template to technically specify software modules, managed services, and infrastructure for **Fotocopiadora SyP** (e-commerce for multifunction printers/consumables and technical service with monthly counter reporting), aligned with **ISO/IEC/IEEE 29148:2018** and **ISO/IEC 25010:2023**.
 
 ---
 
 ## 1. Methodological Framework and Technology Neutrality
 
-- **Requirements engineering standard:** `ISO/IEC/IEEE 29148:2018` (completeness, consistency, verifiability, and bidirectional traceability).
-- **Software quality standard:** `ISO/IEC 25010:2023` (functional suitability, performance efficiency, compatibility, interaction capability, reliability, security, maintainability, and flexibility).
-- **Neutrality principle:** Fields describe technical capabilities, open standards (`HTTPS TLS 1.3`, `REST/JSON`, `Standard SQL`, `HTML5/CSS3/ES`, `UTF-8`), and objective metrics without locking into a single cloud vendor or hardware brand.
-- **Project traceability:**
-  - Functional & non-functional source (`G1-P1`): [00-base-srs-input.md](../../../../../01-analysis/03-conceptual-model/04-evidence-learning/G1-P1-fotocopiadora-syp/english/00-base-srs-input.md) (`12 RF` `RF-01`–`RF-12`, `8 RNF` `RNF-01`–`RNF-08`, `5` actors).
-  - Architectural source (`G2-P1`): [Hexagonal Architecture & Views](../../../../06-architecture/04-evidence-learning/G2-P1-fotocopiadora-syp/english/03-software-architecture.md) (`24` OO elements, **Command** and **Abstract Factory** patterns, `7` components, and `5` nodes).
-  - Persistence & governance source (`G2-P2`): [Logical Model & Verified DDL](../../../../06-architecture/04-evidence-learning/G2-P2-fotocopiadora-syp/english/02-logical-model-and-transformation.md) (`12` 3FN tables) and [06-data-security-policies.md](../../../../06-architecture/04-evidence-learning/G2-P2-fotocopiadora-syp/english/06-data-security-policies.md) (`9` policies `POL-INT-01..03`, `POL-CON-01..03`, `POL-DIS-01..03`).
+- **Requirements Engineering Standard:** `ISO/IEC/IEEE 29148:2018` (completeness, consistency, verifiability, and bidirectional traceability).
+- **Software Product Quality Standard:** `ISO/IEC 25010:2023` (functional suitability, performance efficiency, compatibility, interaction capability, reliability, security, maintainability, and flexibility).
+- **Neutrality Principle:** All fields specify measurable technical capabilities, open protocols (`HTTPS TLS 1.3`, `REST/JSON`, `Standard SQL`, `HTML5/CSS3/ES`, `S3`, `UTF-8`), and objective verification methods without locking into specific cloud vendors or hardware brands.
+- **Project Traceability:**
+  - Functional & Non-Functional Origin (`G1-P1`): [`00-insumo-srs-base.md`](../../../../../01-analysis/03-conceptual-model/04-evidence-learning/G1-P1-fotocopiadora-syp/00-insumo-srs-base.md) (`12` FRs `RF-01`–`RF-12`, `8` NFRs `RNF-01`–`RNF-08`, `5` actors).
+  - Architectural Origin (`G2-P1`): [`03-software-architecture.md`](../../../../06-architecture/04-evidence-learning/G2-P1-fotocopiadora-syp/english/03-software-architecture.md) (`24` OO elements, **Command** & **Abstract Factory** patterns, `7` components evolving to `[N1]`–`[N7]`).
+  - Persistence & Governance Origin (`G2-P2`): [`02-logical-model-and-transformation.md`](../../../../06-architecture/04-evidence-learning/G2-P2-fotocopiadora-syp/english/02-logical-model-and-transformation.md) (`12` `3NF` tables) and [`06-data-security-policies.md`](../../../../06-architecture/04-evidence-learning/G2-P2-fotocopiadora-syp/english/06-data-security-policies.md) (`9` internal policies `POL-INT-01..03`, `POL-CON-01..03`, `POL-DIS-01..03`).
 
 ---
 
-## 2. Standardized Technical Sheet Format (`15` Mandatory Fields)
+## 2. Standardized Technical Sheet Template (`16` Mandatory Fields)
 
-| # | Standard field | Description & completion rules | Validation rule / evidence |
+Every filled sheet in [`02-application-technical-sheets.md`](02-application-technical-sheets.md) (`A2`) implements these `16` fields plus the measurable characteristics sub-table:
+
+| # | Standard Field | Description & Completion Rules | Validation / Evidence Rule |
 |---:|---|---|---|
-| **1** | **Module code & name** | Unique identifier (`FT-SYP-XXX`) and functional name of component or artifact. | Naming consistent with `G2-P1` and `G3`. |
-| **2** | **Version, date & status** | Semantic version (`vX.Y`), ISO date (`YYYY-MM-DD`), and status (`Draft`, `Validating`, `Approved`). | Change log recorded in field 15. |
-| **3** | **Technical owner / role** | Role responsible for design, maintenance, and verification (zero PII). | Traceable to ADSO project roles. |
-| **4** | **Purpose & functional scope** | Operational objective inside Fotocopiadora SyP and responsibility boundaries. | Must map to a component/port defined in `G2-P1`. |
-| **5** | **Requirements traceability (FR / NFR)** | Explicit list of `RF-01`..`RF-12` and `RNF-01`..`RNF-08` codes served by the module. | Verifiable coverage against SRS input. |
-| **6** | **Actors & access permissions** | Authorized actors (`Visitante`, `Cliente Registrado`, `Administrador`, `Pasarela de Pagos`, `Servicio de Mensajería`) & CRUD/RBAC scope. | Aligned with `POL-INT-01..03`, `POL-CON-01..03`, `POL-DIS-01..03`. |
-| **7** | **Input & output interfaces (API / UI)** | Input/output contracts, HTTP codes (`200`, `201`, `400`, `401`, `403`, `404`, `422`), JSON payloads, and doc formats (`Printable PDF`, `CSV`). | Free of proprietary single-client lock-in. |
-| **8** | **Data model & persistence** | Tables involved from the `12`-table schema (`G2-P2`), PK/FKs, and integrity rules. | Verifiable via DDL and SQL negative tests. |
-| **9** | **Design pattern & architectural style** | Placement inside Hexagonal Architecture (domain core, inbound/outbound port, or adapter) and GoF pattern (**Command** / **Abstract Factory**). | Exact match with `02-diagrama-clases.svg` and `03-arquitectura-software.svg`. |
-| **10** | **Sizing & capacity (Provisional Scenario B)** | Expected concurrency (`30` concurrent users / `120` monthly active users / `2` sites), data volume, and latency bounds. | Parameterized for `A4` and `G3-P2`. |
-| **11** | **Quality attributes (ISO/IEC 25010:2023)** | Performance target (`p95 <= 1.5 s`), availability (`99.5 %` Scenario B), accessibility (`WCAG 2.2 AA` / `RNF-03`), and maintainability. | Measurable via automated tests and monitoring. |
-| **12** | **Security & privacy controls** | Transit encryption (`TLS 1.3`), salted hash (`BCrypt`), auth (`PyJWT` in `HttpOnly` cookie `syp_session`), `is_owner` masking, `POL-CON-01..03`, and `Law 1581/2012`. | Mapped to OWASP ASVS & `06-data-security-policies.md`. |
-| **13** | **Technical dependencies & licensing** | Required libraries under permissive open-source licenses (`MIT`, `BSD-3-Clause`, `Apache-2.0`, `Unlicense`) or open protocols, zero lock-in. | Zero copyleft licenses restricting patrimonial cession. |
-| **14** | **Acceptance criteria & test suite** | Unit, integration, or SQL checks (`pytest`, `Playwright`, `node --check`, SQLite/PostgreSQL) with pass threshold. | Reproducible evidence prior to production. |
-| **15** | **Revision history & validity** | Chronological log (`Version`, `Date`, `Change reason`, `Applied verification`). | Required prior to phase closure or contract signing. |
+| **1** | **Code and asset/module name** | Unique ID (`FT-SYP-001`..`004`), class (`Proprietary Software`, `Service`, `Infrastructure`), and node `[N1]`–`[N7]`. | Consistent with `G2` and `B3`. |
+| **2** | **Version, date, and status** | Semantic version (`v1.0`..`v1.1`), ISO date (`YYYY-MM-DD`), status (`Draft`, `Under validation`, `Approved`). | Tracked in field 16. |
+| **3** | **Technical owner / role** | Role responsible for design, provisioning, and verification (no real PII). | Aligned with `B3` Sec. 7. |
+| **4** | **Purpose and technical scope** | Operational objective of the software, service, or infrastructure and boundary limits. | Maps to a system component/node. |
+| **5** | **Quantity and unit of measure** | Explicit quantity sized from **Variant B** (`1` platform, `2` VPS nodes, `200 GB`, `2` branches) and unit. | Consistent with `A4`, `A5`, `A6`, `B2`. |
+| **6** | **Requirements traceability** | Covered codes `RF-01`–`RF-12`, `RNF-01`–`RNF-08`, and `TdR-01`–`TdR-08`. | Verifiable against `G1-P1` and `B6`. |
+| **7** | **Actors and access permissions** | Authorized actors and RBAC/`is_owner` or private VPC isolation rules. | Aligned with `POL-INT/CON/DIS`. |
+| **8** | **Standard interfaces & protocols** | `REST/JSON`, ports (`443`, private `5432`), formats (`HTML5`, `PDF`, `CSV`), zero lock-in. | Meets neutrality rule. |
+| **9** | **Measurable specifications** | **Mandatory sub-table (`>= 6` items):** `Characteristic \| Value \| Unit \| Verification Method`. | Every item is objective and testable. |
+| **10** | **Architecture & persistence** | Hexagonal layer role, patterns (**Command** / **Abstract Factory**), `3NF` tables. | Matches `02-diagrama-clases.svg`. |
+| **11** | **Legal & technical regulations** | External referents (`Law 1581/2012`, `Law 23/1982`, `Andean Decision 351`, `Law 527/1999`, `Law 1480/2011`, `WCAG 2.2 AA`, `ISO/IEC 25010:2023`). | Linked directly to `A3`. |
+| **12** | **Security, privacy & licensing** | Controls (`TLS 1.3`, `BCrypt`, `JWT HttpOnly`, `AES-256`) and license (`Proprietary` or `Permissive OSS`). | Verified against `A3`, `A4`, `G2-P2`. |
+| **13** | **Warranty & SLAs (`ANS`)** | Warranty period, support window, `RPO`, `RTO`, and `ANS-01`–`ANS-04` metrics. | Consistent with `A5` and `B6`. |
+| **14** | **Acceptance criteria & tests** | Automated/operational checks (`pytest`, `httpx`, `Playwright`, `node --check`, DB restore, `60 s` probe). | Reproducible pre-acceptance proof. |
+| **15** | **Notes, inclusions & exclusions** | Dependencies on excluded nodes (`[N1]`/`[N2]` `$0`), operational constraints, assumptions. | Zero contractual ambiguity. |
+| **16** | **Revision history & validity** | Chronological log of version, date, change reason, and author/role. | Required for `v1.1` updates. |
 
 ---
 
-## 3. Mapping of Template to Fotocopiadora SyP Modules
+## 3. Mapping to Filled Sheets in `A2` (`02-application-technical-sheets.md`)
 
-Reference for full operational sheets (scheduled for **Day 2**), aligning the four functional blocks 1:1 with the `7` components, `24` OO elements, and `12` tables from `G2`:
-
-| Sheet code | System module | Traced requirements (`G1-P1`) | Main tables (`G2-P2`) | Components, interfaces & patterns (`G2-P1`) |
+| Sheet Code | Classification | Specified Asset / Module / Service | `B3` Nodes | Traced Requirements (`G1` / `G2`) |
 |---|---|---|---|---|
-| `FT-SYP-001` | **Catalog, Compatibility & Cart** | `RF-01`, `RF-02`, `RF-03`, `RF-04`, `RNF-01`, `RNF-04`, `RNF-06` | `categoria`, `producto`, `compatibilidad_producto` | `WebCatalogoPWA`, `NucleoPedidosCotizaciones`, `AdaptadorPersistenciaSQL` (`IRepositorioComercial`) |
-| `FT-SYP-002` | **Orders, Payments & Quotes** | `RF-05`, `RF-06`, `RNF-05`, `RNF-06`, `RNF-07` | `pedido`, `detalle_pedido`, `cotizacion`, `detalle_cotizacion` | `NucleoPedidosCotizaciones`: **Command** (`IComandoOperacion`, `ComandoConfirmarPedido`, `ComandoEmitirCotizacion`) + **Abstract Factory** (`IFabricaEntregaComercial`, `FabricaEntregaPedido`, `FabricaEntregaCotizacion`) |
-| `FT-SYP-003` | **Technical Service, Counters & Contact** | `RF-08`, `RF-09`, `RF-10`, `RNF-02`, `RNF-03`, `RNF-06` | `solicitud_servicio`, `reporte_contador`, `mensaje_contacto` | `NucleoServicioRenting`, `AdaptadorPersistenciaSQL` + **Command** (`ComandoRadicarSolicitud`) |
-| `FT-SYP-004` | **Identity, Admin, Notifications & Export** | `RF-07`, `RF-11`, `RF-12`, `RNF-05`, `RNF-08` | `usuario`, `notificacion` | `NucleoIdentidadAcceso`, `PanelAdminWeb`, `NucleoNotificacionesExport` (`ExportadorCsvSeguro`) |
+| **`FT-SYP-001`** | **Proprietary Software** *(built app)* | Web E-commerce & Technical Service Platform **Fotocopiadora SyP** (`PWA` + Hexagonal `FastAPI`) | `[N4]` *(accessed from `[N1]`/`[N2]`)* | `RF-01`–`RF-12`, `RNF-01`–`RNF-08`, `24` OO elements, `POL-INT/CON/DIS` |
+| **`FT-SYP-002`** | **Managed Service & Continuity** | `PostgreSQL 16` persistence, external encrypted `S3` backups, and `60 s` `ANS` monitoring | `[N5]`, `[N6]`, `[N7]` | `RNF-05`, `RNF-06`, `POL-DIS-01..03`, `ANS-01`..`ANS-04` |
+| **`FT-SYP-003`** | **Compute Infrastructure** | Production Linux Container API Server (`VPS` `[N4]`) | `[N4]` | `RNF-01`, `RNF-04`, `ANS-01`, `ANS-02` |
+| **`FT-SYP-004`** | **Data & Edge Infrastructure** | Private Database Server (`[N5]`) + DNS Edge / Reverse Proxy `TLS 1.3` (`[N3]`) | `[N3]`, `[N5]` | `RNF-05`, `POL-INT-01..03`, `POL-CON-02`, `Law 1581/2012` |
+
+---
+
+## 4. Document Version Control
+
+| Version | Date | Description | Author / Role |
+|---|---|---|---|
+| `v1.0` | `2026-11-27` | Initial creation of standardized template `A1` (`15` fields). | `@andressalinasvargas` |
+| `v1.1` | `2026-11-30` | Added explicit `Quantity/Unit`, `Warranty`, `Notes`, and mandatory measurable sub-table (`16` fields) aligned `1:1` with `A2` (`FT-SYP-001`–`004`). | `@andressalinasvargas` |
