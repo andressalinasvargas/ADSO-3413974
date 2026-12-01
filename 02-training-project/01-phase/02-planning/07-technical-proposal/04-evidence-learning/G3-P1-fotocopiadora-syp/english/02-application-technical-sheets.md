@@ -11,9 +11,9 @@
 | Standard Field | Filled Specification |
 |---|---|
 | **1. Code & Name** | `FT-SYP-001` — **Fotocopiadora SyP Web Platform** *(Custom proprietary software — `[N4]` consumed by `[N1]` and `[N2]`)* |
-| **2. Version, Date & Status** | `v1.0` · `2026-11-30` · `Under validation` |
+| **2. Version, Date & Status** | `v1.1` · `2026-12-01` · `Approved` *(updated post-`B5`)* |
 | **3. Technical Owner / Role** | Software Architect / Full-Stack Developer (`@andressalinasvargas`) |
-| **4. Purpose & Technical Scope** | Manage multifunction equipment/consumables catalog, M:N compatibility, cart, checkout & formal quotes, technical service tickets, monthly B/W & color counter reports, and `2`-branch admin panel under Hexagonal Architecture. |
+| **4. Purpose & Technical Scope** | Manage multifunction equipment/consumables catalog, M:N compatibility, cart, checkout & formal quotes, technical service tickets, monthly B/W & color counter reports, and `2`-branch admin panel with **branch-filtered safe `CSV` counter export (`SUG-04`)** under Hexagonal Architecture. |
 | **5. Quantity & Unit** | `1` complete web platform (`9` REST routers + static `PWA` + `24`-element OO core + `12` `3NF` tables) sized for `120` users and `2` branches. |
 | **6. Requirements Traceability** | `RF-01`–`RF-12`, `RNF-01`–`RNF-08`, `TdR-01`–`TdR-08` |
 | **7. Actors & Permissions** | `Visitor`, `Registered Customer` (orders, quotes, service, counters with `is_owner`), `Administrator` (`2` branches, catalog CRUD, safe CSV export), `Payment Gateway`, `Messaging Service`. |
@@ -21,12 +21,12 @@
 | **10. Architecture & Persistence** | Hexagonal Architecture (`7` components, `IRepositorioComercial`); **Command** (`IComandoOperacion`, `ComandoConfirmarPedido`, `ComandoEmitirCotizacion`, `ComandoRadicarSolicitud`) & **Abstract Factory** (`IFabricaEntregaComercial`); `12` `PostgreSQL 16` tables (`3FN`). |
 | **11. Applicable Regulations** | `Law 1581/2012` & `Decree 1074/2015`, `Law 23/1982`, `Andean Decision 351/1993`, `Law 527/1999`, `Law 1480/2011`, `WCAG 2.2 AA`, `ISO/IEC 25010:2023`. |
 | **12. Security & Licensing** | `BCrypt` hashing, `PyJWT`, server-side recalculation (`POL-INT-03`), PII masking (`POL-CON-03`); **proprietary software** with written patrimonial assignment to client and `MIT`/`BSD`/`Apache-2.0`/`Unlicense` stack. |
-| **13. Warranty & SLAs** | **`6`-month** corrective warranty on code defects post-acceptance; operational SLA under `ANS-01` (`99.5 %`) and `ANS-04` (`P1 <= 30 min`). |
+| **13. Warranty & SLAs** | **`6`-month** corrective warranty on code defects post-acceptance; operational SLA (`7 h/mo`) under `ANS-01` (`99.5 %`) and `ANS-04` (`P1 <= 20 min` per `SUG-02`). |
 | **14. Acceptance & Testing** | `pytest` + `httpx` (100 % endpoints & `POL-*`), `Playwright` E2E critical flows, `npm run check` (`node --check` exit `0`), and negative SQL integrity tests. |
 | **15. Notes & Exclusions** | End-user devices (`[N1]`) and existing Neiva admin workstations (`[N2]`) are explicitly excluded from hardware procurement (`$0`). |
-| **16. History & Validity** | `v1.0` (`2026-11-30`): initial Variant B sheet for `G3-P1` traced to `B2`/`B3`. |
+| **16. History & Validity** | `v1.0` (`2026-11-30`): baseline. **`v1.1` (`2026-12-01`)**: added branch-filtered CSV counter export (`SUG-04`, `+4 h`) and `P1 <= 20 min` (`SUG-02`). |
 
-### Field 9 · Measurable Characteristics Sub-Table (`FT-SYP-001` — `8` metrics)
+### Field 9 · Measurable Characteristics Sub-Table (`FT-SYP-001` — `9` metrics)
 
 | # | Measurable Characteristic | Required Value | Unit | Objective Verification Method |
 |---:|---|---:|---|---|
@@ -38,6 +38,7 @@
 | **6** | Monthly counter report uniqueness | `1` report/unit/month | unique constraint | Duplicate insert test blocked by `uk_rep_usuario_eq_mes` (`HTTP 409`/`422`). |
 | **7** | Session and credential hardening (`POL-CON-01/02`) | `BCrypt` + `HttpOnly` | protocol | Inspection of `Set-Cookie` headers (`HttpOnly; Secure; SameSite`) and DB hash verification. |
 | **8** | Runtime dependency license hygiene (`A4`) | `0 %` copyleft | percentage | Audit of `requirements.txt` (`8` prod), `requirements-dev.txt` (`3` QA), and `package.json`. |
+| **9** | Branch-filtered safe counter `CSV` export (`v1.1` · `SUG-04`) | `2` branches / `0` formulas | filters / sanitization | `pytest`/`ExportadorCsvSeguro` test verifying Neiva branch filter & `=,+,-,@` escaping. |
 
 ---
 
@@ -46,31 +47,31 @@
 | Standard Field | Filled Specification |
 |---|---|
 | **1. Code & Name** | `FT-SYP-002` — **Persistence, Encrypted S3 Backup & ANS Observability Service** *(`[N5]`, `[N6]`, `[N7]`)* |
-| **2. Version, Date & Status** | `v1.0` · `2026-11-30` · `Under validation` |
+| **2. Version, Date & Status** | `v1.1` · `2026-12-01` · `Approved` *(updated post-`B5`)* |
 | **3. Technical Owner / Role** | Database & DevOps Engineer (`@andressalinasvargas`) |
-| **4. Purpose & Scope** | Ensure private `PostgreSQL 16` persistence, daily off-site `AES-256` encrypted backups, and `60 s` availability/latency monitoring for `POL-DIS-01..03` and `ANS-01`–`ANS-04`. |
-| **5. Quantity & Unit** | `1` `PostgreSQL 16` engine + `200 GB` S3-compatible object storage + `1` continuous `60 s` monitor for `36` months. |
+| **4. Purpose & Scope** | Ensure private `PostgreSQL 16` persistence, **twice-daily off-site `AES-256` encrypted backups (`02:00` & `14:00 COT`)**, and `60 s` availability/latency monitoring for `POL-DIS-01..03` and `ANS-01`–`ANS-04`. |
+| **5. Quantity & Unit** | `1` `PostgreSQL 16` engine + **`300 GB`** S3-compatible object storage (`SUG-01`) + `1` continuous `60 s` monitor for `36` months. |
 | **6. Traceability** | `RNF-05`, `RNF-06`, `TdR-04`, `TdR-06`, `TdR-07`, `ANS-01`–`ANS-04` |
 | **7. Actors & Access** | Accessed exclusively by `[N4]` via private `TCP 5432`, least-privilege S3 write/restore key, and read-only `[N7]` alert webhooks. |
 | **8. Interfaces** | Private `PostgreSQL TCP 5432`, S3 API over `HTTPS TLS 1.3`, HTTP/HTTPS probes, webhook/email alerts. |
 | **10. Architecture** | Implements `AdaptadorPersistenciaSQL` across `12` `3NF` tables; portable compressed `pg_dump` + `rclone`. |
 | **11. Regulations** | `Law 1581/2012` & `Decree 1074/2015` (data-processor **transmission** contract), `Law 527/1999`, `ISO/IEC 25010:2023`. |
 | **12. Security & Licensing** | `AES-256` at rest, `TLS 1.3` in transit, DPA transmission clause; `PostgreSQL License` (permissive) + portable SaaS. |
-| **13. Warranty & SLAs** | Monthly uptime `>= 99.5 %`, `RPO <= 24 h`, `RTO <= 2 h`, `P1` first response `<= 30 min`. |
-| **14. Acceptance & Tests** | Verified `02:00 COT` daily backup run, monthly isolated restore drill (`POL-DIS-02`), and simulated `P1` alert dispatch. |
+| **13. Warranty & SLAs** | Monthly uptime `>= 99.5 %`, **`RPO <= 12 h`** (`SUG-01`), `RTO <= 2 h`, `P1` first response **`<= 20 min`** (`SUG-02`). |
+| **14. Acceptance & Tests** | Verified `02:00` & `14:00 COT` backups, monthly isolated restore drill (`POL-DIS-02`), and redundant `P1` alert dispatch. |
 | **15. Notes** | Selected S3 provider must support standard `.dump.enc` portability without prohibitive egress fees for drills. |
-| **16. History** | `v1.0` (`2026-11-30`): initial Variant B sheet aligned with `B1` Cat. 2 and `B2`. |
+| **16. History** | `v1.0` (`2026-11-30`): baseline. **`v1.1` (`2026-12-01`)**: `RPO <= 12 h`, S3 `300 GB` (`SUG-01`), `P1 <= 20 min` (`SUG-02`). |
 
 ### Field 9 · Measurable Characteristics Sub-Table (`FT-SYP-002` — `7` metrics)
 
 | # | Measurable Characteristic | Required Value | Unit | Objective Verification Method |
 |---:|---|---:|---|---|
 | **1** | Measured monthly platform uptime (`ANS-01`) | `>= 99.5` | % monthly (`<= 3.6 h` down) | Cumulative monthly report from external probe `[N7]` at `60 s` intervals. |
-| **2** | External probing cadence | `<= 60` | seconds (`s`) | `[N7]` `HTTPS` probe log (`>= 43,200` checks/month). |
-| **3** | Recovery Point Objective (`RPO` — `ANS-03`) | `<= 24` | hours (`h`) | Daily `02:00 COT` cron log and timestamp of latest intact object in `[N6]`. |
+| **2** | External probing cadence & redundant alerts | `<= 60` (`P1 <= 20 m`) | seconds (`s`) | `[N7]` `HTTPS` probe log (`>= 43,200` checks/mo) + SMS/webhook. |
+| **3** | Recovery Point Objective (`RPO` — `ANS-03`) | **`<= 12`** | hours (`h`) | `02:00` & `14:00 COT` cron logs and latest intact object timestamp in `[N6]`. |
 | **4** | Recovery Time Objective (`RTO` — `ANS-04`) | `<= 2` | hours (`h`) | Timed monthly full restore drill into clean DB instance (`POL-DIS-02`). |
 | **5** | Minimum external backup retention | `>= 30` | calendar days | S3 bucket lifecycle policy verification and object count inspection. |
-| **6** | Provisioned S3 backup capacity | `200` | `GB` | Bucket quota sized for 36-month growth (`A5`). |
+| **6** | Provisioned S3 backup capacity (`v1.1`) | **`300`** | `GB` | Bucket quota sized for twice-daily snapshots & 36-month growth (`A5`). |
 | **7** | Encryption at rest and in transit | `AES-256` + `TLS 1.3` | cryptographic standard | Object server-side/client encryption header and TLS inspection. |
 
 ---

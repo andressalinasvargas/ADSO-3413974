@@ -39,7 +39,7 @@
 | **A3.** Regulatory reference | [`03-technical-regulatory-reference.md`](03-technical-regulatory-reference.md) ([ES](../03-referente-tecnico-normativo.md)) | New (`v1.1`, separated from `POL-*`) | `6` active referents verified `2026-11-30` with official URLs and verification methods, strictly decoupled from `POL-INT/CON/DIS`. |
 | **A4.** License sizing & inventory | [`04-license-sizing.md`](04-license-sizing.md) ([ES](../04-dimensionamiento-licencias.md)) | New + real `Fotocopiadora-SyP-main` scan | Annex A `A`–`D` table, `8` components with billing model, Variant B formula, cost & compliance obligation, `11` verified Python deps + `package.json` `v2.0.0`. |
 | **A5.** Capacity & SLA parameters | [`05-technical-conditions.md`](05-technical-conditions.md) ([ES](../05-condiciones-tecnicas.md)) | New | `6` formula-derived Variant B parameters (`120/30` users, `80 GB SSD + 200 GB S3`, `86 GB/mo`, `99.5 %`, `p95 <= 1.5 s`, `RPO/RTO`). |
-| **A6.** Economic estimation | [`06-economic-estimation.md`](06-economic-estimation.md) ([ES](../06-estimacion-economica.md) + [`.xlsx`](../06-estimacion-economica.xlsx)) | New (`3` live-formula sheets) | `10`-item PERT (`439 h` = `$30,540,000`), `-10%/+25%`, 12m & 36m direct/indirect & one-time/recurring costs, `$3,225,000` contingency (`7.50 %`), Year-1 total **`$64,696,408`** (under `$70M` cap). |
+| **A6.** Economic estimation | [`06-economic-estimation.md`](06-economic-estimation.md) ([ES](../06-estimacion-economica.md) + [`.xlsx`](../06-estimacion-economica.xlsx)) | New (`3` live-formula sheets, `v1.1`) | `10`-item PERT (`443 h` = `$30,800,000`), `-10%/+25%`, `300 GB` S3, `7 h/mo` support, `$3,085,000` contingency (`7.00 %`), Year-1 **`$66,003,112`** (36m `$92,785,336`). |
 
 ---
 
@@ -68,6 +68,7 @@
 | :--- | :--- |
 | **Day 1 · `2026-11-27`** | Initial `A1`, `A3`, real `A4` dependency scan, node/policy nomenclature alignment, and Day-1 English mirror. |
 | **Day 2 · `2026-11-30`** | Full completion of `G3-P1`: upgraded `A1`/`A3`/`A4`, created `A2` (`4` sheets), `A5`, `A6` (live-formula `.xlsx` + `.md`), `README.md`, and complete English mirror. |
+| **Day 3 · `2026-12-01`** | Propagated `v1.1` agreements from `B5` (`05-validation-minutes.md`) across `A2`, `A4` (`300 GB`), `A5` (`RPO <= 12 h`, `P1 <= 20 min`), and `A6` (`443 h`, `$66,003,112` Year 1) in `1:1` parity with `G3-P2`. |
 
 ---
 
@@ -89,4 +90,4 @@
 
 I declare that this delivery is my own work, that the base project (**Fotocopiadora SyP**) is declared and differentiated in Section 2, that consulted sources are listed in Section 7, and that I can explain every decision, number, and artifact during the oral verification.
 
-**Signed (GitHub handle & date):** `@andressalinasvargas` · `2026-11-30`
+**Signed (GitHub handle & date):** `@andressalinasvargas` · `2026-12-01`
