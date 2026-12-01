@@ -39,7 +39,7 @@
 | **A3.** Referente técnico y normativo | [`03-referente-tecnico-normativo.md`](03-referente-tecnico-normativo.md) | Nuevo (`v1.1`, separado de `G2-P2/06-politicas-seguridad-datos.md`) | `6` referentes vigentes (`Ley 1581/2012 + Dec. 1074/2015` transmisión vs. transferencia, `Ley 23/1982`, `Decisión 351/1993`, `WCAG 2.2 AA / ISO 25010:2023`, `Ley 527/1999`, `Ley 1480/2011`) con verificación oficial al `2026-11-30` y separación de `POL-INT/CON/DIS`. |
 | **A4.** Dimensionamiento e inventario de licencias | [`04-dimensionamiento-licencias.md`](04-dimensionamiento-licencias.md) | Nuevo + verificación real de `Fotocopiadora-SyP-main` | Matriz Anexo A (`A`–`D`, Variante B), `8` componentes con modelo de cobro, fórmula desde Variante B, costo y obligación de cumplimiento, `11` dependencias Python verificadas + `package.json` `v2.0.0` (`0 %` copyleft) y cesión patrimonial propietaria. |
 | **A5.** Condiciones técnicas de capacidad | [`05-condiciones-tecnicas.md`](05-condiciones-tecnicas.md) | Nuevo (desde Variante B y `G3-P2/06-contrato-tdr-ans.md`) | `6` parámetros cuantificados con fórmulas explícitas (`120/30` usuarios, `80 GB SSD + 200 GB S3`, `86 GB/mes`, `99,5 %`, `p95 <= 1,5 s`, `RPO <= 24 h / RTO <= 2 h`). |
-| **A6.** Estimación económica preliminar | [`06-estimacion-economica.xlsx`](06-estimacion-economica.xlsx) · [`06-estimacion-economica.md`](06-estimacion-economica.md) | Nuevo (`3` hojas Excel con fórmulas vivas) | Esfuerzo PERT `10` ítems (`439 h` = `$30.540.000`), rango `-10%/+25%`, costos `12 m` y `36 m` (`directo/indirecto`, `único/recurrente`), contingencia `7,50 %` (`$3.225.000`), margen `15 %` sobre precio, `IVA 19 %`, total Año 1 **`$64.696.408`** (bajo tope `$70M`). |
+| **A6.** Estimación económica preliminar | [`06-estimacion-economica.xlsx`](06-estimacion-economica.xlsx) · [`06-estimacion-economica.md`](06-estimacion-economica.md) | Nuevo (`3` hojas Excel con fórmulas vivas, propagado `v1.1`) | Esfuerzo PERT `10` ítems (`443 h` = `$30.800.000`), rango `-10%/+25%`, costos `12 m` y `36 m` (`directo/indirecto`, `único/recurrente`), S3 `300 GB`, soporte `7 h/m`, contingencia `7,00 %` (`$3.085.000`), margen `15 %` sobre precio, `IVA 19 %`, total Año 1 **`$66.003.112`** (bajo tope `$70M`, TCO `36m = $92.785.336`). |
 | **Traducción técnica (extra)** | [`english/`](english/README.md) | Nuevo | Espejo completo en inglés de toda la documentación Markdown `A1`–`A6` y `README.md`. |
 
 ---
@@ -71,6 +71,7 @@
 | **Día 1 · `2026-11-27`** | `feat(g3-p1): agregar dimensionamiento de licencias e inventario real FastAPI A4 de fotocopiadora-syp` — Inventario real de `requirements.txt` / `requirements-dev.txt` / `package.json` y parametrización `A`–`D`. |
 | **Día 1 · `2026-11-27`** | `fix(g3): alinear nomenclatura de nodos N1-N7, politicas POL y trazabilidad RF/RNF con G2 y diagramas SVG` y `docs(g3): agregar documentacion en ingles Dia 1` — Alineación integral y espejo inglés inicial. |
 | **Día 2 · `2026-11-30`** | Cierre integral de `G3-P1`: ajuste `A1`/`A3`/`A4`, creación `A2` (`4` fichas), `A5` (`6` parámetros), `A6` (`.xlsx` con fórmulas vivas + `.md`), `README.md` y espejo completo en `english/`. |
+| **Día 3 · `2026-12-01`** | Propagación de acuerdos `v1.1` tras Acta [`05-acta-validacion.md`](../G3-P2-fotocopiadora-syp/05-acta-validacion.md) en `A2` (`FT-SYP-001`/`002`), `A4` (`300 GB`), `A5` (`RPO <= 12 h`, `P1 <= 20 min`) y `A6` (`443 h`, `$66.003.112` Año 1) manteniendo paridad `1:1` con `G3-P2`. |
 
 ---
 
@@ -99,4 +100,4 @@
 
 Declaro que esta entrega es mía, que la base del proyecto de año (**Fotocopiadora SyP**) está declarada y diferenciada en la sección 2, que las fuentes consultadas están en la sección 7 y que puedo explicar en la verificación oral las decisiones, los números y los artefactos de la carpeta.
 
-**Firma (usuario de GitHub y fecha):** `@andressalinasvargas` · `2026-11-30`
+**Firma (usuario de GitHub y fecha):** `@andressalinasvargas` · `2026-12-01`

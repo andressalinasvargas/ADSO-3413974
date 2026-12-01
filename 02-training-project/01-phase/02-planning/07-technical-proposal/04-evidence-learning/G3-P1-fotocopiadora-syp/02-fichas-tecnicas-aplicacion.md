@@ -11,9 +11,9 @@
 | Campo estándar | Especificación diligenciada |
 |---|---|
 | **1. Código y nombre** | `FT-SYP-001` — **Plataforma Web Fotocopiadora SyP** *(Software propio a la medida — `[N4]` consumido por `[N1]` y `[N2]`)* |
-| **2. Versión, fecha y estado** | `v1.0` · `2026-11-30` · `En validación` |
+| **2. Versión, fecha y estado** | `v1.1` · `2026-12-01` · `Aprobado` *(actualizado tras Acta `B5`)* |
 | **3. Responsable técnico / rol** | Arquitecto de Software / Desarrollador Full-Stack (`@andressalinasvargas`) |
-| **4. Propósito y alcance técnico** | Gestionar catálogo de multifuncionales/insumos, compatibilidad M:N, carrito, checkout con cotizaciones formales, solicitudes de servicio técnico, reporte mensual de contadores B/N y color y panel administrativo de `2` sedes bajo Arquitectura Hexagonal. |
+| **4. Propósito y alcance técnico** | Gestionar catálogo de multifuncionales/insumos, compatibilidad M:N, carrito, checkout con cotizaciones formales, solicitudes de servicio técnico, reporte mensual de contadores B/N y color y panel administrativo de `2` sedes con **exportación `CSV` filtrada por sede (`SUG-04`)** bajo Arquitectura Hexagonal. |
 | **5. Cantidad y unidad de medida** | `1` plataforma web completa (`9` routers API REST + `PWA` estática + núcleo `24` elementos OO + `12` tablas `3FN`) dimensionada para `120` usuarios y `2` sedes. |
 | **6. Trazabilidad de requisitos** | `RF-01`–`RF-12`, `RNF-01`–`RNF-08`, `TdR-01`–`TdR-08` |
 | **7. Actores y permisos de acceso** | `Visitante` (consulta catálogo/contacto), `Cliente Registrado` (pedidos, cotizaciones propias, servicio y contadores con control `is_owner`), `Administrador` (`2` sedes, CRUD catálogo, exportador CSV seguro), `Pasarela de Pagos`, `Servicio de Mensajería`. |
@@ -21,12 +21,12 @@
 | **10. Arquitectura, persistencia y diseño** | Arquitectura Hexagonal (`7` componentes, puerto `IRepositorioComercial`); patrones **Comando** (`IComandoOperacion`, `ComandoConfirmarPedido`, `ComandoEmitirCotizacion`, `ComandoRadicarSolicitud`) y **Fábrica Abstracta** (`IFabricaEntregaComercial`); `12` tablas `PostgreSQL 16` (`3FN`). |
 | **11. Normatividad legal y técnica** | `Ley 1581/2012` y `Decreto 1074/2015`, `Ley 23/1982`, `Decisión Andina 351/1993`, `Ley 527/1999`, `Ley 1480/2011`, `WCAG 2.2 AA`, `ISO/IEC 25010:2023`. |
 | **12. Seguridad, privacidad y licenciamiento** | Hashing adaptativo `BCrypt`, firma `PyJWT`, recálculo de totales en servidor (`POL-INT-03`), enmascaramiento PII (`POL-CON-03`); **software propietario** con cesión patrimonial escrita al cliente y stack `MIT`/`BSD`/`Apache-2.0`/`Unlicense`. |
-| **13. Garantía y niveles de servicio** | Garantía correctiva de **`6` meses** sobre defectos atribuibles al código fuente posterior al acta de recibo; soporte operativo cubierto bajo `ANS-01` (`99,5 %`) y `ANS-04` (`P1 <= 30 min`). |
+| **13. Garantía y niveles de servicio** | Garantía correctiva de **`6` meses** sobre defectos atribuibles al código fuente posterior al acta de recibo; soporte operativo (`7 h/mes`) cubierto bajo `ANS-01` (`99,5 %`) y `ANS-04` (`P1 <= 20 min` tras `SUG-02`). |
 | **14. Criterios de aceptación y pruebas** | `pytest` + `httpx` (100 % endpoints y políticas `POL-*`), E2E `Playwright` en flujos críticos, `npm run check` (`node --check`) con código de salida `0`, y pruebas SQL negativas de integridad. |
 | **15. Observaciones** | El hardware de usuario final (`[N1]`) y las estaciones de administrador existentes en Neiva (`[N2]`) quedan explícitamente excluidos del alcance de suministro (`$0`). |
-| **16. Historial y vigencia** | `v1.0` (`2026-11-30`): diligenciamiento inicial Variante B para `G3-P1` y trazabilidad a `B2`/`B3`. |
+| **16. Historial y vigencia** | `v1.0` (`2026-11-30`): baseline. **`v1.1` (`2026-12-01`)**: añade filtro por sede y exportación CSV de contadores (`SUG-04`, `+4 h`) y ajusta `P1 <= 20 min` (`SUG-02`). |
 
-### Campo 9 · Subtabla de características medibles (`FT-SYP-001` — `8` características)
+### Campo 9 · Subtabla de características medibles (`FT-SYP-001` — `9` características)
 
 | # | Característica técnica medible | Valor exigido | Unidad | Método de verificación objetivo |
 |---:|---|---:|---|---|
@@ -38,6 +38,7 @@
 | **6** | Unicidad de reporte mensual de contadores | `1` reporte/equipo/mes | restricción única | Prueba de inserción duplicada bloqueada por `uk_rep_usuario_eq_mes` (`HTTP 409`/`422`). |
 | **7** | Seguridad de sesiones y contraseñas (`POL-CON-01/02`) | `BCrypt` + `HttpOnly` | protocolo | Inspección de cabeceras `Set-Cookie` (`HttpOnly; Secure; SameSite`) y verificación hash en BD. |
 | **8** | Neutralidad de dependencias de runtime (`A4`) | `0 %` copyleft | porcentaje licencias | Auditoría de manifiestos `requirements.txt` (`8` prod), `requirements-dev.txt` (`3` QA) y `package.json`. |
+| **9** | Exportación `CSV` contadores filtrada por sede (`v1.1` · `SUG-04`) | `2` sedes / `0` fórmulas | filtros / sanitización | Prueba `pytest`/`ExportadorCsvSeguro` verificando filtro por sede y escape de `=,+,-,@`. |
 
 ---
 
@@ -46,31 +47,31 @@
 | Campo estándar | Especificación diligenciada |
 |---|---|
 | **1. Código y nombre** | `FT-SYP-002` — **Servicio de Persistencia, Respaldos S3 y Observabilidad ANS** *(Servicios `[N5]`, `[N6]`, `[N7]`)* |
-| **2. Versión, fecha y estado** | `v1.0` · `2026-11-30` · `En validación` |
+| **2. Versión, fecha y estado** | `v1.1` · `2026-12-01` · `Aprobado` *(actualizado tras Acta `B5`)* |
 | **3. Responsable técnico / rol** | Administrador de Base de Datos y Operación DevOps (`@andressalinasvargas`) |
-| **4. Propósito y alcance técnico** | Asegurar persistencia relacional privada (`PostgreSQL 16`), respaldo externo cifrado diario (`AES-256`) fuera de la infraestructura primaria y vigilancia continua de disponibilidad/latencia para cumplir `POL-DIS-01..03` y `ANS-01`–`ANS-04`. |
-| **5. Cantidad y unidad de medida** | `1` motor `PostgreSQL 16` + `200 GB` almacenamiento de objetos compatible `S3` + `1` monitor externo continuo cada `60 s` por `36` meses. |
+| **4. Propósito y alcance técnico** | Asegurar persistencia relacional privada (`PostgreSQL 16`), **doble respaldo externo cifrado diario (`02:00` y `14:00 COT`, `AES-256`)** fuera de la infraestructura primaria y vigilancia continua para cumplir `POL-DIS-01..03` y `ANS-01`–`ANS-04`. |
+| **5. Cantidad y unidad de medida** | `1` motor `PostgreSQL 16` + **`300 GB`** almacenamiento de objetos compatible `S3` (`SUG-01`) + `1` monitor externo continuo cada `60 s` por `36` meses. |
 | **6. Trazabilidad de requisitos** | `RNF-05`, `RNF-06`, `TdR-04`, `TdR-06`, `TdR-07`, `ANS-01`–`ANS-04` |
 | **7. Actores y permisos de acceso** | Acceso exclusivo desde `[N4]` por red privada (`TCP 5432`), cuenta técnica de respaldo con permisos mínimos de escritura/lectura S3 y acceso de solo lectura de alertas para soporte `[N7]`. |
 | **8. Interfaces y protocolos estándar** | Protocolo `PostgreSQL` sobre red privada `TCP 5432`, API compatible `S3` sobre `HTTPS TLS 1.3`, webhooks de alerta / correo y sondeo estándar `HTTP/HTTPS`. |
 | **10. Arquitectura, persistencia y diseño** | Implementa `AdaptadorPersistenciaSQL` sobre `12` tablas `3FN`; desacoplado mediante `pg_dump` comprimido y `rclone`/cliente S3 estándar sin atadura propietaria. |
 | **11. Normatividad legal y técnica** | `Ley 1581/2012` y `Decreto 1074/2015` (transmisión nacional/internacional bajo contrato de encargado), `Ley 527/1999` (integridad para consulta posterior), `ISO/IEC 25010:2023` (fiabilidad). |
 | **12. Seguridad, privacidad y licenciamiento** | Cifrado en reposo `AES-256`, cifrado en tránsito `TLS 1.3`, cláusula de encargado de tratamiento sin transferencia autónoma de datos; `PostgreSQL License` (permisiva) + suscripciones cloud portables. |
-| **13. Garantía y niveles de servicio** | Disponibilidad mensual plataforma `>= 99,5 %`, `RPO <= 24 h`, `RTO <= 2 h`, primera respuesta incidente crítico `P1 <= 30 min`. |
-| **14. Criterios de aceptación y pruebas** | Ejecución satisfactoria de respaldo automático `02:00 COT`, prueba mensual de restauración íntegra en entorno aislado (`POL-DIS-02`) y disparo verificado de alerta simulada `P1`. |
+| **13. Garantía y niveles de servicio** | Disponibilidad mensual plataforma `>= 99,5 %`, **`RPO <= 12 h`** (`SUG-01`), `RTO <= 2 h`, primera respuesta incidente crítico **`P1 <= 20 min`** (`SUG-02`). |
+| **14. Criterios de aceptación y pruebas** | Ejecución satisfactoria de respaldos automáticos `02:00` y `14:00 COT`, prueba mensual de restauración íntegra en entorno aislado (`POL-DIS-02`) y disparo verificado de alerta redundante `P1`. |
 | **15. Observaciones** | El proveedor de respaldo S3 debe aceptar contrato o adenda de tratamiento por encargo (transmisión) y permitir portabilidad estándar de archivos `.dump.enc` sin penalidad prohibitiva de egreso. |
-| **16. Historial y vigencia** | `v1.0` (`2026-11-30`): diligenciamiento inicial Variante B alineado con `B1` Cat. 2 y `B2`. |
+| **16. Historial y vigencia** | `v1.0` (`2026-11-30`): baseline. **`v1.1` (`2026-12-01`)**: `RPO 24 h → 12 h`, cuota S3 `200 → 300 GB` (`SUG-01`) y `P1 30 → 20 min` (`SUG-02`). |
 
 ### Campo 9 · Subtabla de características medibles (`FT-SYP-002` — `7` características)
 
 | # | Característica técnica medible | Valor exigido | Unidad | Método de verificación objetivo |
 |---:|---|---:|---|---|
 | **1** | Disponibilidad mensual medida del servicio (`ANS-01`) | `>= 99,5` | % mensual (`<= 3,6 h` caída) | Reporte mensual acumulado del monitor externo `[N7]` con sondeo cada `60 s`. |
-| **2** | Frecuencia de sondeo externo y retención alerta | `<= 60` | segundos (`s`) | Log de verificaciones `HTTPS` en consola `[N7]` (`>= 43.200` chequeos/mes). |
-| **3** | Punto Objetivo de Recuperación (`RPO` — `ANS-03`) | `<= 24` | horas (`h`) | Registro de cron diario `02:00 COT` y fecha del último snapshot íntegro en `[N6]`. |
+| **2** | Frecuencia de sondeo externo y alertas redundantes `P1` | `<= 60` (`P1 <= 20 min`) | segundos (`s`) | Log de verificaciones `HTTPS` en consola `[N7]` (`>= 43.200` chequeos/mes) + SMS/webhook. |
+| **3** | Punto Objetivo de Recuperación (`RPO` — `ANS-03`) | **`<= 12`** | horas (`h`) | Registro de cron `02:00` y `14:00 COT` y marca de último snapshot íntegro en `[N6]`. |
 | **4** | Tiempo Objetivo de Recuperación (`RTO` — `ANS-04`) | `<= 2` | horas (`h`) | Cronometraje de simulacro mensual de restauración completa hacia BD limpia (`POL-DIS-02`). |
 | **5** | Retención mínima de respaldos externos | `>= 30` | días calendario | Verificación de política de ciclo de vida del bucket S3 (`[N6]`) y conteo de archivos. |
-| **6** | Capacidad contratada inicial de respaldo | `200` | `GB` | Cuota configurada en bucket `[N6]` calculada para crecimiento `36` meses (`A5`). |
+| **6** | Capacidad contratada de respaldo (`v1.1` · `SUG-01`) | **`300`** | `GB` | Cuota configurada en bucket `[N6]` para `2` copias/día y crecimiento `36` meses (`A5`). |
 | **7** | Cifrado en reposo y tránsito de respaldos | `AES-256` + `TLS 1.3` | estándar criptográfico | Verificación de cabecera de cifrado del objeto y configuración TLS del cliente S3. |
 
 ---
