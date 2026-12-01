@@ -38,9 +38,56 @@
 
 ---
 
-## 4–9. Compliance, Minimum Checklists, Work History (`3` Calendar Days), Sources & Authorship
+## 4. Licensing & Regulatory Decisions
 
-- [x] **All minimum requirements (`B1`–`B7`) completed** and verified across **3 distinct calendar days (`2026-11-27`, `2026-11-30`, `2026-12-01`)**.
-- **Sources:** DigitalOcean, AWS Lightsail, Vultr, Backblaze B2, Cloudflare R2, AWS S3, UptimeRobot (`2026-11-30`).
-- **AI Declaration:** Antigravity assisted with `openpyxl` formulas (`B1`/`B2`), Markdown drafting (`B1`–`B7`), and English mirroring; all pricing URLs, CPM floats, tax/margin formulas, and `v1.0 → v1.1` deltas were manually verified.
-- **Authorship Declaration:** `@andressalinasvargas` · `2026-12-01`.
+Confirmed across `B7` Sec. 11 & `B6` items `3` and `7`: written patrimonial IP assignment (`Law 23/1982` + DNDA registration), `0 %` copyleft dependencies, and `Law 1581/2012` data-processor (**transmission**) agreements for clouds `[N4]`–`[N7]`.
+
+---
+
+## 5. Minimum Requirements Self-Check (`G3-P2` at 100 %)
+
+- [x] **Provider comparison (`B1`):** `2` categories × `3` real providers (`2026-11-30`), `5` weighted criteria = `100 %`, 36m TCO `.xlsx`.
+- [x] **Live-formula budget (`B2`):** `7` categories, direct/indirect, one-time/recurring, `SUM(P × I)` contingency (`$3,085,000`), `15 %` margin on price, `19 %` VAT at end, `[N1]`–`[N7]` mapping, 36m cashflow & `5_Control_Cambios_v1.1`.
+- [x] **Technical proposal `v1.0` (`B3`):** `12` sections, `7`-node diagram, `12`-task CPM critical path (`12.0` wks), `6` risks.
+- [x] **Counterpart deck (`B4`):** `10` Marp slides with BATNA & `4` objections.
+- [x] **Validation minutes (`B5`):** Dated `2026-12-01` (pre-delivery), distinct counterpart (`@Kevin81A`), `5` classified suggestions (incl. `SUG-05` rejected on technical grounds) & written confirmation.
+- [x] **Adjusted proposal `v1.1` (`B7`):** Change control + Before/After parameter table propagated into `B2`, `B6`, and `G3-P1`.
+- [x] **Contract/TdR/SLA (`B6`):** `14` clauses linked to `B7`, `TdR-01`–`08` evidence, `ANS-01`–`04` (`RPO <= 12 h`, `P1 <= 20 min`) measurement windows & credits.
+
+---
+
+## 6. Work History (`3` Distinct Calendar Days)
+
+| Day / Date | Commit Summary |
+| :--- | :--- |
+| **Day 1 · `2026-11-27`** | `7`-node deployment diagram (`B3`), initial contract/TdR/SLA framework (`B6`), node/policy nomenclature alignment, and Day-1 English mirror. |
+| **Day 2 · `2026-11-30`** | Created `B1` (`.xlsx`+`.md`), `B2` (`.xlsx`+`.md`), `v1.0` proposal (`B3`), negotiation deck (`B4`), updated `B6`, and Day-2 English mirror. |
+| **Day 3 · `2026-12-01`** | Live counterpart validation (`B5`), adjusted `v1.1` (`B7`), propagated `v1.1` across `B1`, `B2`, `B6`, `G3-P1`, and completed English mirror. |
+
+---
+
+## 7. Sources Consulted
+
+- DigitalOcean — Droplets Pricing: <https://www.digitalocean.com/pricing/droplets> (`2026-11-30`)
+- AWS — Lightsail Pricing: <https://aws.amazon.com/lightsail/pricing/> (`2026-11-30`)
+- Vultr — Cloud Compute Pricing: <https://www.vultr.com/pricing/> (`2026-11-30`)
+- Backblaze — B2 Cloud Storage Pricing: <https://www.backblaze.com/cloud-storage/pricing> (`2026-11-30`)
+- Cloudflare — R2 Pricing: <https://developers.cloudflare.com/r2/pricing/> (`2026-11-30`)
+- AWS — Amazon S3 Pricing: <https://aws.amazon.com/s3/pricing/> (`2026-11-30`)
+- UptimeRobot — Solo Plans Pricing: <https://uptimerobot.com/pricing/> (`2026-11-30`)
+
+---
+
+## 8. AI Usage Declaration
+
+| Tool | What It Was Used For | What Was Verified or Changed |
+| :--- | :--- | :--- |
+| Antigravity (AI assistant) | `openpyxl` live-formula generation (`B1`/`B2` incl. `5_Control_Cambios_v1.1`), Markdown drafting (`B1`–`B7`), and English mirroring. | Verified public pricing URLs (`2026-11-30`), CPM float math (`12.0` wks), `v1.0 → v1.1` arithmetic (`$64,696,408 → $66,003,112`), zero PII, and `1:1` parity with `G3-P1`. |
+
+---
+
+## 9. Authorship Declaration
+
+I declare that this delivery is my own work, properly differentiated in Section 2, with sources in Section 7, and that I can defend all decisions and calculations in the oral verification.
+
+**Signed (GitHub handle & date):** `@andressalinasvargas` · `2026-12-01`
