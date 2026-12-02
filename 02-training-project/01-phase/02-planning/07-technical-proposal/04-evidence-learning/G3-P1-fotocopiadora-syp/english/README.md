@@ -25,7 +25,7 @@
 | :--- | :--- |
 | Was the base project built by a team during the year? | Yes, the base **Fotocopiadora SyP** case comes from a `2`-person team (`@andressalinasvargas` and `@Kevin81A`), while `G2` and `G3` deliverables are completely individual and differentiated. |
 | Which prior deliverables are yours? | `G1-P1`/`G1-P2`, the Hexagonal Architecture (`24` OO elements, **Command** + **Abstract Factory**, `7` components) in `G2-P1`, and the `12`-table `3NF` schema + `POL-*` policies in `G2-P2`. |
-| Is the team work clearly differentiated? | Fully separated: Hexagonal Architecture, `12` `3NF` tables, Variant B (`120` users / `2` branches / `$70M`), and custom PERT estimation (`439 h`), distinct from `@Kevin81A`. |
+| Is the team work clearly differentiated? | Fully separated: Hexagonal Architecture, `12` `3NF` tables, Variant B (`120` users / `2` branches / `$70M`), and custom PERT estimation (`443 h` in `v1.1`), distinct from `@Kevin81A`. |
 | Did you author all Guide 3 files here yourself? | Yes. Template `A1`, `4` sheets `A2`, regulatory framework `A3`, licensing `A4`, capacity `A5`, and Excel workbook `A6` were authored individually. |
 
 ---
@@ -38,7 +38,7 @@
 | **A2.** Filled technical sheets | [`02-application-technical-sheets.md`](02-application-technical-sheets.md) ([ES](../02-fichas-tecnicas-aplicacion.md)) | New | `4` sheets (`FT-SYP-001` proprietary software, `FT-SYP-002` DB/S3/monitoring service, `FT-SYP-003` VPS `[N4]`, `FT-SYP-004` DB/edge `[N5]`/`[N3]`), `7`–`8` measurable specs each, zero brand lock-in. |
 | **A3.** Regulatory reference | [`03-technical-regulatory-reference.md`](03-technical-regulatory-reference.md) ([ES](../03-referente-tecnico-normativo.md)) | New (`v1.1`, separated from `POL-*`) | `6` active referents verified `2026-11-30` with official URLs and verification methods, strictly decoupled from `POL-INT/CON/DIS`. |
 | **A4.** License sizing & inventory | [`04-license-sizing.md`](04-license-sizing.md) ([ES](../04-dimensionamiento-licencias.md)) | New + real `Fotocopiadora-SyP-main` scan | Annex A `A`–`D` table, `8` components with billing model, Variant B formula, cost & compliance obligation, `11` verified Python deps + `package.json` `v2.0.0`. |
-| **A5.** Capacity & SLA parameters | [`05-technical-conditions.md`](05-technical-conditions.md) ([ES](../05-condiciones-tecnicas.md)) | New | `6` formula-derived Variant B parameters (`120/30` users, `80 GB SSD + 200 GB S3`, `86 GB/mo`, `99.5 %`, `p95 <= 1.5 s`, `RPO/RTO`). |
+| **A5.** Capacity & SLA parameters | [`05-technical-conditions.md`](05-technical-conditions.md) ([ES](../05-condiciones-tecnicas.md)) | New | `6` formula-derived Variant B parameters (`120/30` users, `80 GB SSD + 300 GB S3`, `86 GB/mo`, `99.5 %`, `p95 <= 1.5 s`, `RPO <= 12 h / P1 <= 20 min`). |
 | **A6.** Economic estimation | [`06-economic-estimation.md`](06-economic-estimation.md) ([ES](../06-estimacion-economica.md) + [`.xlsx`](../06-estimacion-economica.xlsx)) | New (`3` live-formula sheets, `v1.1`) | `10`-item PERT (`443 h` = `$30,800,000`), `-10%/+25%`, `300 GB` S3, `7 h/mo` support, `$3,085,000` contingency (`7.00 %`), Year-1 **`$66,003,112`** (36m `$92,785,336`). |
 
 ---

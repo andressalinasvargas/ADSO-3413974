@@ -27,7 +27,7 @@ Every filled sheet in [`02-application-technical-sheets.md`](02-application-tech
 | **2** | **Version, date, and status** | Semantic version (`v1.0`..`v1.1`), ISO date (`YYYY-MM-DD`), status (`Draft`, `Under validation`, `Approved`). | Tracked in field 16. |
 | **3** | **Technical owner / role** | Role responsible for design, provisioning, and verification (no real PII). | Aligned with `B3` Sec. 7. |
 | **4** | **Purpose and technical scope** | Operational objective of the software, service, or infrastructure and boundary limits. | Maps to a system component/node. |
-| **5** | **Quantity and unit of measure** | Explicit quantity sized from **Variant B** (`1` platform, `2` VPS nodes, `200 GB`, `2` branches) and unit. | Consistent with `A4`, `A5`, `A6`, `B2`. |
+| **5** | **Quantity and unit of measure** | Explicit quantity sized from **Variant B** (`1` platform, `2` VPS nodes, `300 GB` S3, `2` branches) and unit. | Consistent with `A4`, `A5`, `A6`, `B2`. |
 | **6** | **Requirements traceability** | Covered codes `RF-01`–`RF-12`, `RNF-01`–`RNF-08`, and `TdR-01`–`TdR-08`. | Verifiable against `G1-P1` and `B6`. |
 | **7** | **Actors and access permissions** | Authorized actors and RBAC/`is_owner` or private VPC isolation rules. | Aligned with `POL-INT/CON/DIS`. |
 | **8** | **Standard interfaces & protocols** | `REST/JSON`, ports (`443`, private `5432`), formats (`HTML5`, `PDF`, `CSV`), zero lock-in. | Meets neutrality rule. |

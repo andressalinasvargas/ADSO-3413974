@@ -27,7 +27,7 @@ Cada ficha diligenciada en [`02-fichas-tecnicas-aplicacion.md`](02-fichas-tecnic
 | **2** | **Versión, fecha y estado** | Versión semántica (`v1.0`..`v1.1`), fecha ISO (`AAAA-MM-DD`) y estado (`Borrador`, `En validación`, `Aprobado`). | Trazable en el campo 16. |
 | **3** | **Responsable técnico / rol** | Rol responsable del diseño, aprovisionamiento y verificación técnica (sin PII real). | Alineado con `B3` Sec. 7. |
 | **4** | **Propósito y alcance técnico** | Objetivo operativo del software, servicio o infraestructura y límites de responsabilidad. | Corresponde a componente/nodo del sistema. |
-| **5** | **Cantidad y unidad de medida** | Cantidad explícita dimensionada desde la **Variante B** (`1` plataforma, `2` nodos VPS, `200 GB`, `2` sedes) y su unidad de medida. | Coherente con `A4`, `A5`, `A6` y `B2`. |
+| **5** | **Cantidad y unidad de medida** | Cantidad explícita dimensionada desde la **Variante B** (`1` plataforma, `2` nodos VPS, `300 GB` S3, `2` sedes) y su unidad de medida. | Coherente con `A4`, `A5`, `A6` y `B2`. |
 | **6** | **Trazabilidad de requisitos (`RF`/`RNF`/`TdR`)** | Códigos `RF-01`–`RF-12`, `RNF-01`–`RNF-08` y `TdR-01`–`TdR-08` atendidos. | Cobertura verificable contra `G1-P1` y `B6`. |
 | **7** | **Actores y permisos de acceso** | Actores autorizados y reglas RBAC/`is_owner` o aislamiento de red privada. | Coherente con `POL-INT/CON/DIS`. |
 | **8** | **Interfaces y protocolos estándar** | Contratos `REST/JSON`, puertos (`443`, `5432` privado), formatos (`HTML5`, `PDF`, `CSV`), sin lock-in. | Cumple principio de neutralidad. |

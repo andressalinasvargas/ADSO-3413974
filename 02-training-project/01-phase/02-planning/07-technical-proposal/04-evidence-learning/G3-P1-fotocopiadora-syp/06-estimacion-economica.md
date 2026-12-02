@@ -24,7 +24,7 @@ Se aplicó estimación **PERT** (`E = (O + 4M + P) / 6`, desviación estándar `
 | `E-10` | Pruebas automatizadas `pytest`, `httpx`, `Playwright` y manuales | `[N4],[N5]` | `QA` | `38` | `48` | `64` | **`49`** | `$60.000` | **`$2.940.000`** |
 | **TOTAL** | **Esfuerzo total de desarrollo y QA (`v1.1`)** | — | — | `336` | `432` | `594` | **`443`** | `$69.526` prom. | **`$30.800.000`** |
 
-- **Desviación estándar compuesta del proyecto:** `15,43` horas PERT.
+- **Desviación estándar compuesta del proyecto:** `13,81` horas PERT (`=SQRT(SUMSQ(I5:I14))` en `2_Esfuerzo_PERT!I15`).
 - **Rango de error sobre esfuerzo directo:** `-10 %` (`$27.720.000 COP`) a `+25 %` (`$38.500.000 COP`).
 
 ---
