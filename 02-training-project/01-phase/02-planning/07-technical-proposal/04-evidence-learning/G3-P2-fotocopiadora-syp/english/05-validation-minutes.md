@@ -34,3 +34,10 @@
 
 - **Year-1 Client Offer (`19 %` VAT incl.):** `$64,696,408` → **`$66,003,112 COP`** (`+$1,306,704 COP`, remains **`$3,996,888 COP`** below `$70M` cap). **36-Month Client TCO:** `$89,201,224` → **`$92,785,336 COP`**.
 - **Written Confirmation (`2026-12-01`):** Approved by Technical Proponent **`@andressalinasvargas`** and confirmed in writing by Counterpart **`@Kevin81A`** *(Simulated Client Role: Operations & Commercial Management, Fotocopiadora SyP)*.
+
+---
+
+## 4. Supporting Oral Validation & Q&A Transcript Evidence (`2026-12-03`)
+
+- **Attached official transcript (`4` pages):** [`../05-evidencia-transcripcion-validacion.pdf`](../05-evidencia-transcripcion-validacion.pdf)
+- **Session summary:** `24`-minute oral presentation and Q&A validation session held on `2026-12-03` (`10:00–10:24 COT`) between Presenter (`Expositor`) and Evaluator (`Evaluador`), covering `8` questions on customer personal-data protection, duplicate counter report prevention via shared inventory, server/connectivity outage resilience, Year-1 budget (`~$47M COP` cost, `$55M COP` net price, `~$66M COP` incl. `19 %` VAT), inclusion of training and support, Year-2/3 cost reduction, Year-1 commercial evaluation window, and infrastructure stack (`PostgreSQL 16`, `Docker`, `AES-256` `300 GB`).

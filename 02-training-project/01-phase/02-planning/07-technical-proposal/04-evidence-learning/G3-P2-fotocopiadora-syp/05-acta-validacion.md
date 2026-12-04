@@ -49,3 +49,18 @@ Los ajustes acordados (`SUG-01`, `SUG-02`, `SUG-03`, `SUG-04`) se propagan ínte
 - **Próximo hito documental:** Emisión de [`07-propuesta-tecnica-v1.1.md`](07-propuesta-tecnica-v1.1.md) con fecha `2026-12-01` y actualización propagada de `B1`, `B2`, `B6` y `G3-P1`.
 - **Confirmación por escrito del Proponente Técnico (`2026-12-01`):** Aprobado para ajuste inmediato a `v1.1` — firmado `@andressalinasvargas`.
 - **Confirmación por escrito de la Contraparte (`2026-12-01`):** Confirmado acuerdo sobre las `5` clasificaciones (`SUG-01`–`SUG-05`), aceptación técnica del rechazo de `SUG-05`, ajuste `RPO <= 12 h`, `P1 <= 20 min`, CSV de contadores por sede y nuevo presupuesto Año 1 de `$66.003.112 COP` IVA incluido — confirmado por `@Kevin81A` *(Rol simulado: Gerencia Operativa y Comercial Fotocopiadora SyP)*.
+
+---
+
+## 5. Evidencia documental de sustentación y validación con contraparte (`2026-12-03`)
+
+- **Archivo adjunto de transcripción oficial (`4` páginas):** [`05-evidencia-transcripcion-validacion.pdf`](05-evidencia-transcripcion-validacion.pdf)
+- **Detalle de la sesión registrada:** Sesión oral del `2026-12-03` (`10:00` a `10:24 COT`) entre `Expositor` y `Evaluador` con `8` preguntas y respuestas de validación técnica sobre:
+  1. Protección de datos personales de los clientes (consentimiento en inicio de sesión opcional y verificación presencial).
+  2. Prevención de reportes duplicados de contador entre las dos personas encargadas mediante inventario compartido.
+  3. Contingencia ante caída del servidor principal o pérdida de conexión (resguardo temporal del carrito y envío por WhatsApp).
+  4. Presupuesto Año 1 (`~$47.000.000 COP` costo total, `$55.000.000 COP` precio neto y `~$66.000.000 COP` IVA `19 %` incluido).
+  5. Inclusión de capacitación y soporte técnico dentro del presupuesto Año 1.
+  6. Reducción de costos operativos en Años 2 y 3 respecto al Año 1.
+  7. Ventana de ejecución y evaluación comercial del proyecto durante el primer año.
+  8. Base de datos e infraestructura (`PostgreSQL 16`, `Docker` y cifrado `AES-256` con capacidad de `300 GB`).

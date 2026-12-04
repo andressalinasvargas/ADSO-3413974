@@ -32,7 +32,7 @@
 | **B2.** Live-formula budget | [`02-budget-summary.md`](02-budget-summary.md) ([ES](../02-presupuesto-resumen.md) + [`.xlsx`](../02-presupuesto-software-hardware.xlsx)) | `7` categories, `5` sheets incl. `5_Control_Cambios_v1.1`, `7.00 %` contingency (`$3,085,000`), `15 %` margin on price, `19 %` VAT, Year-1 **`$66,003,112`** (36m `$92,785,336`). |
 | **B3.** Proposal `v1.0` | [`03-technical-proposal-v1.0.md`](03-technical-proposal-v1.0.md) ([ES](../03-propuesta-tecnica-v1.0.md) + [SVG](../03-diagrama-arquitectura-despliegue-g3.svg)) | Pre-validation baseline: `12` sections, `[N1]`–`[N7]` diagram, `12.0`-wk CPM, `$64,696,408`. |
 | **B4.** Counterpart deck | [`04-counterpart-presentation.md`](04-counterpart-presentation.md) ([ES](../04-presentacion-contraparte.md)) | `10` Marp slides with declared BATNA & `4` anticipated objections. |
-| **B5.** Validation minutes | [`05-validation-minutes.md`](05-validation-minutes.md) ([ES](../05-acta-validacion.md)) | Dated `2026-12-01` (pre-delivery), `@Kevin81A` counterpart, `5` classified suggestions (`SUG-01`–`05` incl. `SUG-05` rejected), quantified delta & written sign-off. |
+| **B5.** Validation minutes | [`05-validation-minutes.md`](05-validation-minutes.md) ([ES](../05-acta-validacion.md) + [Transcript PDF](../05-evidencia-transcripcion-validacion.pdf)) | Dated `2026-12-01` (pre-delivery), `@Kevin81A` counterpart, `5` classified suggestions (`SUG-01`–`05` incl. `SUG-05` rejected), quantified delta, written sign-off, and `2026-12-03` oral Q&A transcript PDF. |
 | **B6.** Contract, TdR & SLAs | [`06-contract-tor-sla.md`](06-contract-tor-sla.md) ([ES](../06-contrato-tdr-ans.md)) | `14` clauses mapped to `B7`, `TdR-01`–`08` evidence, `ANS-01`–`04` (`RPO <= 12 h`, `P1 <= 20 min`). |
 | **B7.** Adjusted proposal `v1.1` | [`07-technical-proposal-v1.1.md`](07-technical-proposal-v1.1.md) ([ES](../07-propuesta-tecnica-v1.1.md)) | `v1.0 → v1.1` change control propagated across schedule (`443 h`), budget (`$66,003,112`), `20/10/30/25/15` split, risk matrix, and SLAs. |
 
@@ -50,19 +50,20 @@ Confirmed across `B7` Sec. 11 & `B6` items `3` and `7`: written patrimonial IP a
 - [x] **Live-formula budget (`B2`):** `7` categories, direct/indirect, one-time/recurring, `SUM(P × I)` contingency (`$3,085,000`), `15 %` margin on price, `19 %` VAT at end, `[N1]`–`[N7]` mapping, 36m cashflow & `5_Control_Cambios_v1.1`.
 - [x] **Technical proposal `v1.0` (`B3`):** `12` sections, `7`-node diagram, `12`-task CPM critical path (`12.0` wks), `6` risks.
 - [x] **Counterpart deck (`B4`):** `10` Marp slides with BATNA & `4` objections.
-- [x] **Validation minutes (`B5`):** Dated `2026-12-01` (pre-delivery), distinct counterpart (`@Kevin81A`), `5` classified suggestions (incl. `SUG-05` rejected on technical grounds) & written confirmation.
+- [x] **Validation minutes (`B5`):** Dated `2026-12-01` (pre-delivery), distinct counterpart (`@Kevin81A`), `5` classified suggestions (incl. `SUG-05` rejected on technical grounds), written confirmation, and attached oral Q&A transcript PDF ([`05-evidencia-transcripcion-validacion.pdf`](../05-evidencia-transcripcion-validacion.pdf)).
 - [x] **Adjusted proposal `v1.1` (`B7`):** Change control + Before/After parameter table propagated into `B2`, `B6`, and `G3-P1`.
 - [x] **Contract/TdR/SLA (`B6`):** `14` clauses linked to `B7`, `TdR-01`–`08` evidence, `ANS-01`–`04` (`RPO <= 12 h`, `P1 <= 20 min`) measurement windows & credits.
 
 ---
 
-## 6. Work History (`3` Distinct Calendar Days)
+## 6. Work History (`4` Distinct Calendar Days)
 
 | Day / Date | Commit Summary |
 | :--- | :--- |
 | **Day 1 · `2026-11-27`** | `7`-node deployment diagram (`B3`), initial contract/TdR/SLA framework (`B6`), node/policy nomenclature alignment, and Day-1 English mirror. |
 | **Day 2 · `2026-11-30`** | Created `B1` (`.xlsx`+`.md`), `B2` (`.xlsx`+`.md`), `v1.0` proposal (`B3`), negotiation deck (`B4`), updated `B6`, and Day-2 English mirror. |
 | **Day 3 · `2026-12-01`** | Live counterpart validation (`B5`), adjusted `v1.1` (`B7`), propagated `v1.1` across `B1`, `B2`, `B6`, `G3-P1`, and completed English mirror. |
+| **Day 4 · `2026-12-04`** | Attached `2026-12-03` counterpart validation Q&A transcript PDF (`05-evidencia-transcripcion-validacion.pdf`) and updated traceability in `B5` and `README` (ES/EN). |
 
 ---
 
