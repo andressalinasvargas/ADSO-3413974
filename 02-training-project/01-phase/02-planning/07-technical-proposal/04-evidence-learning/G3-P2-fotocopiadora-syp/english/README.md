@@ -91,4 +91,4 @@ Confirmed across `B7` Sec. 11 & `B6` items `3` and `7`: written patrimonial IP a
 
 I declare that this delivery is my own work, properly differentiated in Section 2, with sources in Section 7, and that I can defend all decisions and calculations in the oral verification.
 
-**Signed (GitHub handle & date):** `@andressalinasvargas` · `2026-12-01`
+**Signed (GitHub handle & date):** `@andressalinasvargas` · `2026-12-04`

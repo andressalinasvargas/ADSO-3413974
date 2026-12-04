@@ -98,4 +98,4 @@
 
 Declaro que esta entrega es mía, que la base del proyecto de año (**Fotocopiadora SyP**) está declarada y diferenciada en la sección 2, que las fuentes consultadas están en la sección 7 y que puedo explicar en la verificación oral las decisiones, los números y los artefactos de la carpeta.
 
-**Firma (usuario de GitHub y fecha):** `@andressalinasvargas` · `2026-12-01`
+**Firma (usuario de GitHub y fecha):** `@andressalinasvargas` · `2026-12-04`
